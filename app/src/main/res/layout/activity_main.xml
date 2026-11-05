@@ -1,19 +1,155 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.core.widget.NestedScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/fundo"
+    android:clipToPadding="false"
+    android:fillViewport="true"
     tools:context=".MainActivity">
 
-    <TextView
-        android:layout_width="wrap_content"
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Hello World!"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        android:paddingBottom="32dp">
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+        <!-- ===================== CAPA ===================== -->
+        <!-- Usa res/drawable/capa.png, sempre na proporção 16:9 (mesma do vídeo) -->
+        <ImageView
+            android:id="@+id/imgCapa"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:contentDescription="@string/cd_capa"
+            android:scaleType="centerCrop"
+            android:src="@drawable/capa"
+            app:layout_constraintDimensionRatio="16:9"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <!-- Degradê no topo: a capa fica por baixo da barra de status -->
+        <View
+            android:layout_width="0dp"
+            android:layout_height="96dp"
+            android:background="@drawable/bg_capa_topo"
+            app:layout_constraintEnd_toEndOf="@id/imgCapa"
+            app:layout_constraintStart_toStartOf="@id/imgCapa"
+            app:layout_constraintTop_toTopOf="@id/imgCapa" />
+
+        <!-- Degradê embaixo: a capa se dissolve no fundo da tela -->
+        <View
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:background="@drawable/bg_capa_base"
+            app:layout_constraintBottom_toBottomOf="@id/imgCapa"
+            app:layout_constraintEnd_toEndOf="@id/imgCapa"
+            app:layout_constraintStart_toStartOf="@id/imgCapa"
+            app:layout_constraintTop_toTopOf="@id/imgCapa" />
+
+        <!-- Botão de play centralizado em cima da capa -->
+        <com.google.android.material.floatingactionbutton.FloatingActionButton
+            android:id="@+id/btnPlay"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:contentDescription="@string/cd_play"
+            app:backgroundTint="@color/amarelo"
+            app:borderWidth="0dp"
+            app:elevation="6dp"
+            app:fabCustomSize="72dp"
+            app:maxImageSize="36dp"
+            app:rippleColor="#33000000"
+            app:srcCompat="@drawable/ic_play"
+            app:tint="@color/fundo"
+            app:layout_constraintBottom_toBottomOf="@id/imgCapa"
+            app:layout_constraintEnd_toEndOf="@id/imgCapa"
+            app:layout_constraintStart_toStartOf="@id/imgCapa"
+            app:layout_constraintTop_toTopOf="@id/imgCapa" />
+
+        <!-- ===================== INFORMAÇÕES ===================== -->
+        <!-- Âncora: o título começa 40dp antes do fim da capa, em cima do degradê -->
+        <Space
+            android:id="@+id/ancoraTitulo"
+            android:layout_width="0dp"
+            android:layout_height="40dp"
+            app:layout_constraintBottom_toBottomOf="@id/imgCapa"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent" />
+
+        <TextView
+            android:id="@+id/tvTitulo"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="20dp"
+            android:layout_marginEnd="20dp"
+            android:fontFamily="sans-serif-condensed"
+            android:text="@string/titulo"
+            android:textColor="@color/texto"
+            android:textSize="30sp"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="@id/ancoraTitulo" />
+
+        <TextView
+            android:id="@+id/tvAno"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:background="@drawable/bg_chip"
+            android:paddingHorizontal="10dp"
+            android:paddingVertical="4dp"
+            android:text="@string/ano"
+            android:textColor="@color/texto_secundario"
+            android:textSize="13sp"
+            app:layout_constraintStart_toStartOf="@id/tvTitulo"
+            app:layout_constraintTop_toBottomOf="@id/tvTitulo" />
+
+        <TextView
+            android:id="@+id/tvEpsodies"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:background="@drawable/bg_chip"
+            android:paddingHorizontal="10dp"
+            android:paddingVertical="4dp"
+            android:text="@string/episodio"
+            android:textColor="@color/texto_secundario"
+            android:textSize="13sp"
+            app:layout_constraintStart_toEndOf="@id/tvAno"
+            app:layout_constraintTop_toTopOf="@id/tvAno" />
+
+        <RatingBar
+            android:id="@+id/ratingAvaliacao"
+            style="?android:attr/ratingBarStyleSmall"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:isIndicator="true"
+            android:numStars="5"
+            android:progressBackgroundTint="@color/borda_chip"
+            android:progressTint="@color/amarelo"
+            android:rating="5"
+            android:stepSize="0.5"
+            app:layout_constraintBottom_toBottomOf="@id/tvAno"
+            app:layout_constraintStart_toEndOf="@id/tvEpsodies"
+            app:layout_constraintTop_toTopOf="@id/tvAno" />
+
+        <TextView
+            android:id="@+id/tvDescricao"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:lineSpacingMultiplier="1.4"
+            android:text="@string/descricao"
+            android:textColor="@color/texto_descricao"
+            android:textSize="15sp"
+            app:layout_constraintEnd_toEndOf="@id/tvTitulo"
+            app:layout_constraintStart_toStartOf="@id/tvTitulo"
+            app:layout_constraintTop_toBottomOf="@id/tvAno" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</androidx.core.widget.NestedScrollView>
