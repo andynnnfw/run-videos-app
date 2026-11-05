@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Faz a capa se dissolver na cor de fundo da tela -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <gradient
+        android:angle="270"
+        android:centerColor="@color/fundo_transparente"
+        android:centerY="0.45"
+        android:endColor="@color/fundo"
+        android:startColor="@color/fundo_transparente" />
+</shape>

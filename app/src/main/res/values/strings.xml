@@ -1,3 +1,10 @@
 <resources>
     <string name="app_name">Run Videos</string>
+
+    <string name="titulo">Boruto: Naruto Next Generations</string>
+    <string name="ano">2023</string>
+    <string name="episodio">Episódio 293</string>
+    <string name="descricao">Último episódio da Parte 1. Depois do ataque de Kawaki, Naruto vive o pior momento da sua vida como pai, enquanto Momoshiki toma uma decisão desesperada que muda o destino de Boruto para sempre. A batalha contra Code chega ao fim e o reencontro entre Boruto e Kawaki abre caminho para uma nova fase da história.</string>
+    <string name="cd_capa">Capa do episódio</string>
+    <string name="cd_play">Assistir episódio</string>
 </resources>

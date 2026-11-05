@@ -2,4 +2,13 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
+    <!-- Paleta do player (tirada da capa: céu noturno + cabelo do Boruto) -->
+    <color name="fundo">#FF11161C</color>
+    <color name="fundo_transparente">#0011161C</color>
+    <color name="amarelo">#FFF2CF3D</color>
+    <color name="texto">#FFF2F4F7</color>
+    <color name="texto_secundario">#FF9AA6B2</color>
+    <color name="texto_descricao">#FFC9D1D9</color>
+    <color name="borda_chip">#33FFFFFF</color>
 </resources>
