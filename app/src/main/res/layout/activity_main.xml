@@ -16,8 +16,7 @@
         android:layout_height="wrap_content"
         android:paddingBottom="32dp">
 
-        <!-- ===================== CAPA ===================== -->
-        <!-- Usa res/drawable/capa.png, sempre na proporção 16:9 (mesma do vídeo) -->
+
         <ImageView
             android:id="@+id/imgCapa"
             android:layout_width="0dp"
@@ -30,8 +29,9 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
-        <!-- Degradê no topo: a capa fica por baixo da barra de status -->
+
         <View
+            android:id="@+id/view"
             android:layout_width="0dp"
             android:layout_height="96dp"
             android:background="@drawable/bg_capa_topo"
@@ -39,7 +39,6 @@
             app:layout_constraintStart_toStartOf="@id/imgCapa"
             app:layout_constraintTop_toTopOf="@id/imgCapa" />
 
-        <!-- Degradê embaixo: a capa se dissolve no fundo da tela -->
         <View
             android:layout_width="0dp"
             android:layout_height="0dp"
@@ -49,27 +48,19 @@
             app:layout_constraintStart_toStartOf="@id/imgCapa"
             app:layout_constraintTop_toTopOf="@id/imgCapa" />
 
-        <!-- Botão de play centralizado em cima da capa -->
-        <com.google.android.material.floatingactionbutton.FloatingActionButton
-            android:id="@+id/btnPlay"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:contentDescription="@string/cd_play"
-            app:backgroundTint="@color/amarelo"
-            app:borderWidth="0dp"
-            app:elevation="6dp"
-            app:fabCustomSize="72dp"
-            app:maxImageSize="36dp"
-            app:rippleColor="#33000000"
-            app:srcCompat="@drawable/ic_play"
-            app:tint="@color/fundo"
-            app:layout_constraintBottom_toBottomOf="@id/imgCapa"
-            app:layout_constraintEnd_toEndOf="@id/imgCapa"
-            app:layout_constraintStart_toStartOf="@id/imgCapa"
-            app:layout_constraintTop_toTopOf="@id/imgCapa" />
 
-        <!-- ===================== INFORMAÇÕES ===================== -->
-        <!-- Âncora: o título começa 40dp antes do fim da capa, em cima do degradê -->
+        <ImageView
+            android:id="@+id/imgPlay"
+            android:layout_width="100dp"
+            android:layout_height="100dp"
+            android:src="@drawable/play"
+            app:layout_constraintBottom_toTopOf="@+id/ancoraTitulo"
+            app:layout_constraintEnd_toEndOf="@+id/view"
+            app:layout_constraintHorizontal_bias="0.498"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_bias="1.0" />
+
         <Space
             android:id="@+id/ancoraTitulo"
             android:layout_width="0dp"
@@ -89,6 +80,7 @@
             android:textColor="@color/texto"
             android:textSize="30sp"
             android:textStyle="bold"
+            android:layout_marginTop="40dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="@id/ancoraTitulo" />
